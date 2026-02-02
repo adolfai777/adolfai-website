@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Upload</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 40px;
+        }
+        h1 {
+            color: #333;
+        }
+        .upload-form {
+            margin: 30px 0;
+        }
+        input[type="file"] {
+            padding: 10px;
+            font-size: 16px;
+        }
+        input[type="submit"] {
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        input[type="submit"]:hover {
+            background-color: #0056b3;
+        }
+        .image-container {
+            margin-top: 40px;
+            padding: 20px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .image-container img {
+            max-width: 100%;
+            max-height: 500px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        .placeholder {
+            color: #888;
+            font-style: italic;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Upload Your Image</h1>
+
+    <!-- Upload Form -->
+    <div class="upload-form">
+        <form method="POST" enctype="multipart/form-data">
+            <input type="file" name="image" accept="image/*" required>
+            <br><br>
+            <input type="submit" value="Upload Image">
+        </form>
+    </div>
+
+    <!-- Display Uploaded Image -->
+    <div class="image-container">
+        {% if filename %}
+            <h2>Uploaded Successfully!</h2>
+            <img src="{{ url_for('static', filename='uploads/' ~ filename) }}" alt="Your uploaded image">
+            <p><strong>Filename:</strong> {{ filename }}</p>
+        {% else %}
+            <p class="placeholder">Your uploaded image will appear here after you upload it.</p>
+        {% endif %}
+    </div>
+</body>
+</html>
